@@ -1,0 +1,22 @@
+[package]
+name = "niu-extras"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Multi-call helper binaries (unzip, shasum) for the niu-env portable tree"
+
+[[bin]]
+name = "niu-extras"
+path = "src/main.rs"
+
+# Dependencies are pinned to exact versions (see docs/dependencies.md):
+# the shipped binaries are part of a hash-locked environment, so a silent
+# minor bump of a transitive crate would break reproducibility.
+[dependencies]
+sha1 = "=0.10.7"
+sha2 = "=0.10.9"
+# Pure-Rust feature set only: no C toolchain is required to build the shipped
+# binaries. The bzip2/zstd features pull `bzip2-sys`/`zstd-sys`, which need
+# `cl.exe`; the `deflate` backend is `flate2`'s Rust implementation.
+zip = { version = "=2.6.1", default-features = false, features = ["deflate", "time"] }
