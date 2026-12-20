@@ -1,0 +1,272 @@
+{
+  "schema": "niu-env/backend-coverage@1",
+  "generated_at": "2026-12-20T18:05:25Z",
+  "raw": "C:\\Users\\joshua\\AppData\\Local\\Temp\\niu-env-rank-all\\raw.jsonl",
+  "calls_total": 78478,
+  "calls_by_backend": {
+    "niu": 75908,
+    "powershell": 2567,
+    "gitbash": 3
+  },
+  "sessions_by_backend": {
+    "niu": 527,
+    "powershell": 56,
+    "gitbash": 2
+  },
+  "noise_tokens_by_backend": {
+    "niu": 577,
+    "powershell": 1619
+  },
+  "wsl_nested": {
+    "calls": 197,
+    "sessions": 5,
+    "inner_commands": {
+      "docker": 37,
+      "go": 36,
+      "curl": 30,
+      "sleep": 21,
+      "cp": 20,
+      "head": 16,
+      "gofmt": 14,
+      "sed": 13,
+      "grep": 11,
+      "center": 9,
+      "import": 9,
+      "rm": 8,
+      "mkdir": 8,
+      "cat": 7,
+      "ls": 6,
+      "bash": 4,
+      "from": 4,
+      "tail": 3,
+      "stat": 3,
+      "mariadb": 2
+    }
+  },
+  "rows": [
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "npm",
+      "calls": 170,
+      "sessions": 16,
+      "coverage": "exotic",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "npx",
+      "calls": 128,
+      "sessions": 8,
+      "coverage": "exotic",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "python",
+      "calls": 636,
+      "sessions": 14,
+      "coverage": "official",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "git",
+      "calls": 441,
+      "sessions": 25,
+      "coverage": "baseline",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "node",
+      "calls": 140,
+      "sessions": 15,
+      "coverage": "official",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "curl",
+      "calls": 44,
+      "sessions": 4,
+      "coverage": "official",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "gh",
+      "calls": 35,
+      "sessions": 5,
+      "coverage": "official",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "tar",
+      "calls": 15,
+      "sessions": 4,
+      "coverage": "official",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "ffmpeg",
+      "calls": 9,
+      "sessions": 1,
+      "coverage": "official",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "gitbash",
+      "family": "bash",
+      "command": "echo",
+      "calls": 8,
+      "sessions": 2,
+      "coverage": "baseline",
+      "seen_in_backends": [
+        "gitbash",
+        "niu"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "gitbash",
+      "family": "bash",
+      "command": "find",
+      "calls": 4,
+      "sessions": 1,
+      "coverage": "baseline",
+      "seen_in_backends": [
+        "gitbash",
+        "niu"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "powershell",
+      "family": "powershell",
+      "command": "rg",
+      "calls": 4,
+      "sessions": 3,
+      "coverage": "baseline",
+      "seen_in_backends": [
+        "niu",
+        "powershell"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "gitbash",
+      "family": "bash",
+      "command": "sed",
+      "calls": 2,
+      "sessions": 1,
+      "coverage": "baseline",
+      "seen_in_backends": [
+        "gitbash",
+        "niu"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "gitbash",
+      "family": "bash",
+      "command": "sort",
+      "calls": 2,
+      "sessions": 1,
+      "coverage": "baseline",
+      "seen_in_backends": [
+        "gitbash",
+        "niu"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "gitbash",
+      "family": "bash",
+      "command": "wc",
+      "calls": 2,
+      "sessions": 1,
+      "coverage": "baseline",
+      "seen_in_backends": [
+        "gitbash",
+        "niu"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    },
+    {
+      "backend": "gitbash",
+      "family": "bash",
+      "command": "ls",
+      "calls": 1,
+      "sessions": 1,
+      "coverage": "baseline",
+      "seen_in_backends": [
+        "gitbash",
+        "niu"
+      ],
+      "filesystem_visible_under_niu": true,
+      "powershell_cmdlet": false
+    }
+  ]
+}
