@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "name": "niu-env extras",
+  "description": "Packages this repository ships itself. Merged on top of the official WinuxCmd WPM index snapshot by scripts/merge_index.py; never used as a standalone source.",
+  "updated": "2026-12-20",
+  "packages": [
+    {
+      "name": "niu-extras",
+      "version": "0.1.0",
+      "kind": "self",
+      "category": "archive",
+      "commands": ["unzip", "shasum"],
+      "description": "Native Rust multi-call binary providing unzip (-l -t -p -d -q -o) and shasum (-a 1|224|256|384|512). Built from crates/niu-extras in this repository.",
+      "homepage": "https://github.com/unixwin/niubash",
+      "license": "MIT",
+      "update": {
+        "mode": "manual",
+        "reason": "built from this repository; the version follows Cargo.toml"
+      },
+      "artifacts": {
+        "windows-x64": {
+          "type": "exe",
+          "layout": "flat",
+          "sha256": "BUILD_TIME",
+          "size": 0,
+          "urls": [],
+          "files": [
+            { "from": "niu-extras.exe", "to": "unzip.exe" },
+            { "from": "niu-extras.exe", "to": "shasum.exe" }
+          ],
+          "build": {
+            "crate": "niu-extras",
+            "profile": "release",
+            "note": "sha256/size are filled in by scripts/build_dist.py when it stages the binary"
+          }
+        }
+      }
+    },
+    {
+      "name": "perl",
+      "version": "5.42.3.2",
+      "kind": "external",
+      "category": "developer",
+      "commands": ["perl"],
+      "description": "Strawberry Perl portable distribution, unpacked under winuxcmd/opt/perl with a usr/bin/perl.exe forwarder.",
+      "homepage": "https://strawberryperl.com/",
+      "license": "GPL-1.0-or-later OR Artistic-1.0-Perl",
+      "update": {
+        "mode": "manual",
+        "reason": "vendor distribution; version and hash are pinned in manifest/environment.lock.json"
+      },
+      "artifacts": {
+        "windows-x64": {
+          "type": "zip",
+          "layout": "shim",
+          "sha256": "LOCKED_IN_ENVIRONMENT_LOCK",
+          "size": 0,
+          "urls": [
+            "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54232_64bit/strawberry-perl-5.42.3.2-64bit-portable.zip"
+          ],
+          "files": [
+            { "from": "perl/bin/perl.exe", "to": "perl.exe" }
+          ],
+          "install_root": "winuxcmd/opt/perl"
+        }
+      }
+    }
+  ]
+}
