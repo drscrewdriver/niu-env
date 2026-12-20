@@ -1,0 +1,23 @@
+# Build output
+target/
+dist/
+reports/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+
+# Local caches / scratch
+.cache/
+downloads/
+*.log
+
+# Test scratch (fixtures + extraction targets)
+.tmp-tests/
+
+# Release artifacts
+releases/
