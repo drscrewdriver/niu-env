@@ -57,6 +57,21 @@ irm https://github.com/drscrewdriver/niu-env/releases/latest/download/install.ps
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath
 ```
 
+If GitHub release downloads are blocked or slow on your network, fetch the
+assets through a GitHub proxy first. For example:
+
+```powershell
+$base = 'https://gh-proxy.org/https://github.com/drscrewdriver/niu-env/releases/download/v0.1.0'
+curl.exe -fsSL "$base/install.ps1" -o install.ps1
+curl.exe -fsSL "$base/SHA256SUMS" -o SHA256SUMS
+curl.exe -fsSL "$base/niu-env-0.1.0-portable.tar.gz" -o niu-env-0.1.0-portable.tar.gz
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -ArchivePath .\niu-env-0.1.0-portable.tar.gz -AddToPath
+```
+
+The installer still verifies the archive's SHA-256 against the downloaded
+`SHA256SUMS`, runs `niu-env doctor` on the extracted tree, and swaps it into
+place. The mirror is only a transport; use any release-asset proxy you trust.
+
 The installer downloads the archive and `SHA256SUMS`, verifies the SHA-256,
 extracts into a staging directory beside the target, runs `niu-env doctor`
 there, and only then swaps the tree into place (the previous install is kept as
@@ -73,7 +88,7 @@ $ D:\tools\niu-env\niu-env.exe doctor
 ```
 
 Then point a shell at `D:\tools\niu-env\niu.exe` (or put the directory on
-PATH) and `niu -lc 'unzip -v; perl -v; shasum -a 256 README.md'` works with no
+PATH) and `niu -lc 'unzip --help; perl -v; shasum -a 256 README.md'` works with no
 other tools installed. `tar`/`bsdtar` is the way to unpack: zip stores no hard
 links, so a zip of the tree would blow up from 95 MB to over 1 GiB.
 

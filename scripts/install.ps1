@@ -158,7 +158,7 @@ try {
     Write-Host ''
     Write-Host "niu-env installed to $InstallDir"
     Write-Host "  doctor : & '$InstallDir\niu-env.exe' doctor"
-    Write-Host "  shell  : & '$InstallDir\niu.exe' -lc 'unzip -v; perl -v; shasum -a 256 README.md'"
+    Write-Host "  shell  : & '$InstallDir\niu.exe' -lc 'unzip --help; perl -v; shasum -a 256 README.md'"
     if (-not $AddToPath) {
         Write-Host '  Tip    : re-run with -AddToPath to put this tree''s niu.exe on your user PATH.'
     }
