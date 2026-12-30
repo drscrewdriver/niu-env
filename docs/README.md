@@ -36,6 +36,47 @@ $ env -u NIU_ROOT -u WINUXCMD_HOME -u WINUXCMD_PATH dist/niu-env/niu.exe -lc '..
 `niu-env doctor` always clears them for its probes, so it reports what *this*
 tree provides, not what an installed Niubash provides.
 
+## Use it on another Windows machine
+
+Every release publishes the complete, ready-to-run tree as
+`niu-env-<version>-portable.tar.gz` (about 95 MB, the 286 MiB tree with the
+WinuxCmd hard links preserved). The other machine needs no Rust, no Python and
+no build step — only the `tar.exe` that ships with Windows 10 1803+.
+
+One command, default location `%LOCALAPPDATA%\Programs\niu-env`:
+
+```powershell
+irm https://github.com/drscrewdriver/niu-env/releases/latest/download/install.ps1 | iex
+```
+
+To put the tree's `niu.exe` / `niu-env.exe` on the user PATH as well (new
+terminals only; nothing machine-wide is touched):
+
+```powershell
+irm https://github.com/drscrewdriver/niu-env/releases/latest/download/install.ps1 -OutFile install.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath
+```
+
+The installer downloads the archive and `SHA256SUMS`, verifies the SHA-256,
+extracts into a staging directory beside the target, runs `niu-env doctor`
+there, and only then swaps the tree into place (the previous install is kept as
+a `.bak-*` directory until the swap succeeds and restored on failure). Other
+switches: `-Version 0.1.0`, `-InstallDir D:\tools\niu-env`,
+`-ArchivePath .\niu-env-0.1.0-portable.tar.gz` (offline; `SHA256SUMS` is read
+from the same directory).
+
+Manual equivalent:
+
+```console
+$ tar -xzf niu-env-0.1.0-portable.tar.gz -C D:\tools
+$ D:\tools\niu-env\niu-env.exe doctor
+```
+
+Then point a shell at `D:\tools\niu-env\niu.exe` (or put the directory on
+PATH) and `niu -lc 'unzip -v; perl -v; shasum -a 256 README.md'` works with no
+other tools installed. `tar`/`bsdtar` is the way to unpack: zip stores no hard
+links, so a zip of the tree would blow up from 95 MB to over 1 GiB.
+
 ## What is in the tree
 
 | Group | Commands | Source |
@@ -172,6 +213,20 @@ merged index), `--all` (everything, then publish). It is atomic: the tree is
 assembled in `dist/niu-env-core-*` and swapped in at the end; a failed build
 leaves the previous `dist/niu-env` untouched and removes its staging directory.
 
+To cut a release after `cargo build --release --workspace` and a clean
+`python scripts/build_dist.py --all`:
+
+```console
+$ python scripts/package_release.py --version 0.1.0   # all artifacts -> releases/v0.1.0/
+$ gh release create v0.1.0 releases/v0.1.0/* --notes-file releases/v0.1.0/RELEASE-NOTES.md
+```
+
+`package_release.py` also runs `scripts/package_portable.py`, which checks the
+tree with `doctor`, then writes `niu-env-<version>-portable.tar.gz` with
+hard-link entries and a stable gzip mtime (the same tree produces the same
+archive). It copies `install.ps1` next to the artifacts, then writes
+`SHA256SUMS` last. A tag `v<version>` must exist first.
+
 Downloads are cached in `downloads/`; delete that directory to force a fresh
 fetch. `scripts/fetch_parallel.py` exists for large assets on throttled links
 (the 304 MB Perl archive took ~10 minutes with 24 parallel ranges).
@@ -256,7 +311,8 @@ transparent score. See `reports/method.md` for the methodology and
 crates/niu-extras/     unzip, shasum, perl-forwarder (one binary, argv[0] dispatch)
 crates/niu-env-cli/    niu-env.exe: doctor, manifest, --version
 manifest/              environment.lock.json, extras.wpm.json, index snapshot
-scripts/               build_dist.py, merge_index.py, verify.py, fetch*.py
+scripts/               build_dist.py, merge_index.py, verify.py, fetch*.py,
+                       package_release.py, package_portable.py, install.ps1
 tools/rank/            extract.mjs, analyze.py, shell_parse.py
 tests/e2e/             baseline, shasum, unzip, perl, dist, failures
 tests/rank/            test_parser.py, test_score.py

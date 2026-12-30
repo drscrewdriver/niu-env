@@ -7,13 +7,17 @@ upstream, not a library. A release therefore consists of
     releases/v<version>/
         niu-env-<version>-src.zip      the source tree at the tag (git archive)
         niu-env-<version>-binaries.zip our own built binaries + the lock/index
+        niu-env-<version>-portable.tar.gz  the complete built dist/niu-env tree
+        install.ps1                    one-command installer for Windows machines
         SHA256SUMS                     hashes of every artifact above
         RELEASE-NOTES.md               what changed, what is pinned
 
-The 286 MiB `dist/niu-env` tree is deliberately **not** in the archive: it is
-reproducible from the lock with `python scripts/build_dist.py --all`, which is
-the whole point of the lock. The binaries zip carries only what cannot be
-rebuilt from source without a Rust toolchain (`niu-extras.exe`, `niu-env.exe`).
+The portable archive carries the ready-to-run `dist/niu-env` tree (about 95 MB
+compressed) so another Windows machine needs neither Rust, Python nor network
+access to use it. It is still reproducible from the lock with
+`python scripts/build_dist.py --all`. The binaries zip carries only what cannot
+be rebuilt from source without a Rust toolchain (`niu-extras.exe`,
+`niu-env.exe`).
 
 Usage:
     python scripts/package_release.py --version 0.1.0
@@ -25,10 +29,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import zipfile
 from pathlib import Path
+
+from package_portable import PackageError, build_portable_archive
 
 REPO = Path(__file__).resolve().parent.parent
 RELEASES = REPO / "releases"
@@ -110,17 +117,23 @@ def write_notes(version: str, destination: Path, extra_notes: Path | None) -> No
         "",
         "## Install",
         "",
+        "On another Windows x64 machine (nothing else required):",
+        "",
         "```console",
-        "$ unzip niu-env-{v}-binaries.zip -d niu-env",
-        "$ python scripts/build_dist.py --all      # inside a checkout, needs Rust + Python",
-        "$ dist/niu-env/niu-env.exe doctor         # 29 checks, exit 0 when healthy",
+        "$ powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1",
+        "$ powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -AddToPath",
         "```",
+        "",
+        "The installer verifies `SHA256SUMS`, unpacks `niu-env-{v}-portable.tar.gz` to",
+        "`%LOCALAPPDATA%\\Programs\\niu-env`, runs `niu-env doctor` and only then swaps the",
+        "tree into place. Or unpack it by hand and run `niu-env\\niu-env.exe doctor`.",
         "",
         "## Reproduce the tree",
         "",
-        "The 286 MiB tree is not in this archive: `manifest/environment.lock.json` pins every",
-        "download by URL and SHA-256, so `python scripts/build_dist.py --all` rebuilds it byte",
-        "for byte (the build verifies the hashes).",
+        "`manifest/environment.lock.json` pins every download by URL and SHA-256, so",
+        "`python scripts/build_dist.py --all` rebuilds the 286 MiB tree from source. The",
+        "portable archive is that tree, not a rebuild prerequisite; `binaries.zip` holds only",
+        "the two Rust binaries and `src.zip` is the repository at the tag.",
         "",
     ]
     if extra_notes and extra_notes.is_file():
@@ -132,6 +145,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="package_release.py")
     parser.add_argument("--version", required=True, help="version to package, e.g. 0.1.0 (tag v0.1.0 must exist)")
     parser.add_argument("--notes", type=Path, default=None, help="optional markdown to embed as Changes")
+    parser.add_argument("--skip-portable", action="store_true", help="do not rebuild the portable.tar.gz from dist/")
     args = parser.parse_args(argv)
 
     version = args.version.lstrip("v")
@@ -150,12 +164,15 @@ def main(argv: list[str] | None = None) -> int:
     try:
         build_source_archive(version, src_zip)
         build_binaries_archive(version, bin_zip)
-    except RuntimeError as exc:
+        if not args.skip_portable:
+            build_portable_archive(version, out_dir=out_dir)
+    except (RuntimeError, PackageError) as exc:
         print(f"package_release: ERROR: {exc}", file=sys.stderr)
         return 1
 
     notes = out_dir / "RELEASE-NOTES.md"
     write_notes(version, notes, args.notes)
+    shutil.copyfile(REPO / "scripts" / "install.ps1", out_dir / "install.ps1")
 
     lines = []
     for artifact in sorted(out_dir.iterdir()):

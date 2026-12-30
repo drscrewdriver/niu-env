@@ -254,6 +254,7 @@ def main(argv: list[str] | None = None) -> int:
         REPO / "tests" / "e2e" / "test_unzip.py",
         REPO / "tests" / "e2e" / "test_perl.py",
         REPO / "tests" / "e2e" / "test_dist.py",
+        REPO / "tests" / "e2e" / "test_portable.py",
         REPO / "tests" / "e2e" / "test_failures.py",
     ]
     for suite in e2e_suites:
